@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  indexNumber: string;
+}
+
+const { project, indexNumber } = Astro.props;
+const projectHref = withBase(`/projects/${project.id}/`);
+---
+
+<article class="project-card" aria-labelledby={`project-title-${project.id}`}>
+  <div class="project-card__top">
+    <div class="project-card__index-row">
+      <span class="project-card__index">{indexNumber}</span>
+      <span class="project-card__context">{project.data.context}</span>
+    </div>
+
+    <h3 class="project-card__title" id={`project-title-${project.id}`}>
+      <a href={projectHref} id={`card-title-link-${project.id}`}>
+        {project.data.title}
+      </a>
+    </h3>
+
+    <p class="project-card__summary">{project.data.summary}</p>
+  </div>
+
+  <div class="project-card__bottom">
+    <p class="project-card__outcome">{project.data.outcomeHighlight}</p>
+
+    <ul class="tech-list" aria-label="Technologies applied">
+      {
+        project.data.stack.map((tech) => (
+          <li class="tech-list__item">{tech}</li>
+        ))
+      }
+    </ul>
+
+    <a href={projectHref} class="project-cta" id={`card-cta-${project.id}`}>
+      <span>Read case study</span>
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

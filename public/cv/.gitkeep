@@ -1,0 +1,3 @@
+# Place an approved, redacted public CV PDF here (e.g., duc-anh-nguyen-cv.pdf)
+# and ensure `cv.publicFile` in `src/data/profile.ts` matches the filename.
+# Do NOT place raw CVs containing private phone numbers or addresses in `public/`.

@@ -1,0 +1,125 @@
+---
+const uid = 'rfid-plat';
+---
+
+<figure class="arch-figure">
+  <div class="arch-figure__canvas">
+    <svg
+      viewBox="0 0 740 294"
+      role="img"
+      aria-labelledby={`${uid}-title ${uid}-desc`}
+      class="arch-svg"
+    >
+      <title id={`${uid}-title`}>
+        RFID Lab Management Platform workflow and stack: print-scan-save EPC capture across React, TypeScript, Django, and MariaDB on Linux with systemd
+      </title>
+      <desc id={`${uid}-desc`}>
+        Diagram showing the three-step operator workflow (Print RFID label, Scan EPC tag, Save item record) feeding into a Linux and systemd-managed stack consisting of a React and TypeScript frontend, Django backend, and MariaDB database storing 100+ tracked items and activity history.
+      </desc>
+
+      <defs>
+        <marker
+          id={`${uid}-arrow-main`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F3F4F6" />
+        </marker>
+        <marker
+          id={`${uid}-arrow-accent`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="6.5"
+          markerHeight="6.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8BE3CA" />
+        </marker>
+      </defs>
+
+      <!-- Top Band: Operator Workflow -->
+      <text x="20" y="28" class="svg-mono-label" fill="#8BE3CA">
+        OPERATOR TAG ENROLLMENT · PRINT–SCAN–SAVE WORKFLOW
+      </text>
+
+      <g transform="translate(20, 42)">
+        <rect width="212" height="58" rx="6" fill="#111318" stroke="#363E4F" stroke-width="1.25" />
+        <text x="14" y="24" class="svg-node-title" fill="#F3F4F6">1. Print</text>
+        <text x="14" y="44" class="svg-node-sub" fill="#A7B0BE">Generate physical RFID label</text>
+      </g>
+
+      <line x1="232" y1="71" x2="260" y2="71" stroke="#8BE3CA" stroke-width="1.75" marker-end={`url(#${uid}-arrow-accent)`} />
+
+      <g transform="translate(264, 42)">
+        <rect width="212" height="58" rx="6" fill="#111318" stroke="#8BE3CA" stroke-opacity="0.55" stroke-width="1.25" />
+        <text x="14" y="24" class="svg-node-title" fill="#F3F4F6">2. Scan (EPC Capture)</text>
+        <text x="14" y="44" class="svg-node-sub" fill="#A7B0BE">Read tag EPC into UI form</text>
+      </g>
+
+      <line x1="476" y1="71" x2="504" y2="71" stroke="#8BE3CA" stroke-width="1.75" marker-end={`url(#${uid}-arrow-accent)`} />
+
+      <g transform="translate(508, 42)">
+        <rect width="212" height="58" rx="6" fill="#111318" stroke="#363E4F" stroke-width="1.25" />
+        <text x="14" y="24" class="svg-node-title" fill="#F3F4F6">3. Save &amp; Log</text>
+        <text x="14" y="44" class="svg-node-sub" fill="#A7B0BE">Bind asset &amp; record event</text>
+      </g>
+
+      <!-- Bottom Band: Linux + systemd host -->
+      <rect
+        x="20"
+        y="148"
+        width="700"
+        height="126"
+        rx="8"
+        fill="#111318"
+        stroke="#363E4F"
+        stroke-width="1.25"
+        stroke-dasharray="5 4"
+      />
+      <text x="272" y="170" class="svg-mono-label" fill="#A7B0BE">
+        LINUX SERVER · SYSTEMD SERVICE MANAGEMENT (ROBOAI ACADEMY)
+      </text>
+
+      <!-- Connector down into React + TypeScript UI (avoids label completely) -->
+      <path
+        d="M 370 100 L 370 126 L 136 126 L 136 182"
+        fill="none"
+        stroke="#8BE3CA"
+        stroke-width="1.6"
+        stroke-dasharray="4 3"
+        marker-end={`url(#${uid}-arrow-accent)`}
+      />
+
+      <g transform="translate(38, 186)">
+        <rect width="196" height="68" rx="6" fill="#191D26" stroke="#363E4F" stroke-width="1.25" />
+        <text x="14" y="26" class="svg-node-title" fill="#F3F4F6">React + TypeScript</text>
+        <text x="14" y="46" class="svg-node-sub" fill="#A7B0BE">Operator UI (3 lab engineers)</text>
+      </g>
+
+      <line x1="234" y1="220" x2="268" y2="220" stroke="#F3F4F6" stroke-width="1.75" marker-end={`url(#${uid}-arrow-main)`} />
+
+      <g transform="translate(272, 186)">
+        <rect width="196" height="68" rx="6" fill="#191D26" stroke="#363E4F" stroke-width="1.25" />
+        <text x="14" y="26" class="svg-node-title" fill="#F3F4F6">Django Backend</text>
+        <text x="14" y="46" class="svg-node-sub" fill="#A7B0BE">Asset API &amp; audit logging</text>
+      </g>
+
+      <line x1="468" y1="220" x2="502" y2="220" stroke="#F3F4F6" stroke-width="1.75" marker-end={`url(#${uid}-arrow-main)`} />
+
+      <g transform="translate(506, 186)">
+        <rect width="196" height="68" rx="6" fill="#191D26" stroke="#363E4F" stroke-width="1.25" />
+        <text x="14" y="26" class="svg-node-title" fill="#F3F4F6">MariaDB</text>
+        <text x="14" y="46" class="svg-node-sub" fill="#A7B0BE">100+ items &amp; activity history</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="arch-figure__caption">
+    <span class="arch-figure__tag">System &amp; Workflow Diagram</span>
+    Print–scan–save EPC enrollment feeds through the React + TypeScript client and Django backend into MariaDB, deployed on Linux under systemd supervision.
+  </figcaption>
+</figure>

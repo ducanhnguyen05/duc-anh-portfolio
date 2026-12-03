@@ -1,0 +1,55 @@
+---
+import { profile } from '../data/profile';
+import { withBase } from '../utils/paths';
+
+const currentPath = Astro.url.pathname;
+const homeUrl = withBase('/');
+const isHome = currentPath === homeUrl || currentPath === homeUrl.replace(/\/$/, '');
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a
+      href={homeUrl}
+      class="site-brand"
+      id="nav-brand-home"
+      aria-current={isHome ? 'page' : undefined}
+    >
+      <span class="site-brand__mark" aria-hidden="true"></span>
+      <span>{profile.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href={withBase('/#projects')} class="site-nav__link" id="nav-projects">
+        Projects
+      </a>
+      <a href={withBase('/#experience')} class="site-nav__link" id="nav-experience">
+        Experience
+      </a>
+      <a href={withBase('/#skills')} class="site-nav__link" id="nav-skills">
+        Skills
+      </a>
+      <a href={withBase('/#contact')} class="site-nav__link" id="nav-contact">
+        Contact
+      </a>
+      <a
+        href={profile.links.github.url}
+        class="site-nav__link"
+        id="nav-github"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub<span aria-hidden="true"> ↗</span>
+      </a>
+      <a
+        href={profile.links.linkedin.url}
+        class="site-nav__link"
+        id="nav-linkedin"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn<span aria-hidden="true"> ↗</span>
+      </a>
+    </nav>
+  </div>
+</header>

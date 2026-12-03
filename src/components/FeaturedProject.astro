@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import DiagramSmartProduction from './DiagramSmartProduction.astro';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const projectHref = withBase(`/projects/${project.id}/`);
+---
+
+<article class="featured-project" aria-labelledby={`project-title-${project.id}`}>
+  <div class="featured-project__body">
+    <div class="featured-project__meta">
+      <span>01 · FEATURED</span>
+      {project.data.timeline && <span>· {project.data.timeline}</span>}
+      <span class="featured-project__context">· {project.data.collaboration}</span>
+    </div>
+
+    <h3 class="featured-project__title" id={`project-title-${project.id}`}>
+      <a href={projectHref} id={`featured-title-link-${project.id}`}>
+        {project.data.title}
+      </a>
+    </h3>
+
+    <p class="featured-project__summary">{project.data.summary}</p>
+
+    <p class="featured-project__outcome">
+      <strong>Demonstrated:</strong> {project.data.outcomeHighlight}
+    </p>
+
+    <ul class="tech-list" aria-label="Technologies applied">
+      {
+        project.data.stack.map((tech) => (
+          <li class="tech-list__item">{tech}</li>
+        ))
+      }
+    </ul>
+
+    <a href={projectHref} class="project-cta" id={`featured-cta-${project.id}`}>
+      <span>Read case study</span>
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="featured-project__visual">
+    <DiagramSmartProduction compact={true} />
+  </div>
+</article>

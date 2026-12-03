@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Duc Anh Nguyen">
+  <rect width="64" height="64" rx="12" fill="#111318" />
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#191D26" stroke="#282E3B" stroke-width="2" />
+  <path d="M16 19h11.5c8.2 0 13.5 5 13.5 13s-5.3 13-13.5 13H16V19zm5.4 4.8v16.4h5.8c5.2 0 8.2-3.1 8.2-8.2s-3-8.2-8.2-8.2h-5.8z" fill="#F3F4F6" />
+  <circle cx="47" cy="41" r="4" fill="#8BE3CA" />
+</svg>

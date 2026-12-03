@@ -1,0 +1,186 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DiagramSmartProduction from '../../components/DiagramSmartProduction.astro';
+import DiagramGradingSystem from '../../components/DiagramGradingSystem.astro';
+import DiagramRfidPlatform from '../../components/DiagramRfidPlatform.astro';
+import { profile } from '../../data/profile';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+
+const verifiedLinks = project.data.evidenceLinks.filter(
+  (link) => link.verified !== false && link.url.trim().length > 0
+);
+
+const pageTitle = `${project.data.title} — ${profile.name}`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={project.data.seoDescription}
+  ogType="article"
+>
+  <article class="case-study">
+    <div class="container">
+      <a href={withBase('/#projects')} class="case-study__back" id="back-to-projects">
+        <span aria-hidden="true">←</span>
+        <span>Back to Selected Projects</span>
+      </a>
+
+      <header class="case-study__header">
+        <p class="case-study__eyebrow">
+          {
+            project.data.category === 'selected'
+              ? `CASE STUDY 0${project.data.order}`
+              : 'ADDITIONAL PROJECT'
+          }
+          {project.data.timeline ? ` · ${project.data.timeline.toUpperCase()}` : ''}
+        </p>
+
+        <h1 class="case-study__title">{project.data.title}</h1>
+        <p class="case-study__summary">{project.data.summary}</p>
+
+        <ul class="tech-list" aria-label="Technologies applied">
+          {
+            project.data.stack.map((tech) => (
+              <li class="tech-list__item">{tech}</li>
+            ))
+          }
+        </ul>
+      </header>
+
+      <div class="case-study__facts" aria-label="Project overview facts">
+        <div class="fact-item">
+          <p class="fact-item__label">Context</p>
+          <p class="fact-item__value">{project.data.context}</p>
+        </div>
+
+        <div class="fact-item">
+          <p class="fact-item__label">Scope &amp; Role</p>
+          <p class="fact-item__value">{project.data.collaboration}</p>
+        </div>
+
+        {
+          project.data.timeline && (
+            <div class="fact-item">
+              <p class="fact-item__label">Timeline</p>
+              <p class="fact-item__value">{project.data.timeline}</p>
+            </div>
+          )
+        }
+
+        <div class="fact-item">
+          <p class="fact-item__label">Demonstrated / Measured</p>
+          <p class="fact-item__value">{project.data.outcomeHighlight}</p>
+        </div>
+      </div>
+
+      {
+        project.data.diagramId && (
+          <div class="case-study__diagram">
+            {project.data.diagramId === 'smart-production' && (
+              <DiagramSmartProduction compact={false} />
+            )}
+            {project.data.diagramId === 'grading-system' && <DiagramGradingSystem />}
+            {project.data.diagramId === 'rfid-platform' && <DiagramRfidPlatform />}
+          </div>
+        )
+      }
+
+      {
+        project.data.spectrumAsset && (
+          <figure class="arch-figure case-study__diagram">
+            <div class="arch-figure__canvas">
+              <img
+                src={withBase(project.data.spectrumAsset.src)}
+                alt={project.data.spectrumAsset.alt}
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="arch-figure__caption">
+              <span class="arch-figure__tag">Simulated Spectrum</span>
+              {project.data.spectrumAsset.caption}
+            </figcaption>
+          </figure>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        verifiedLinks.length > 0 && (
+          <aside class="evidence-box" aria-labelledby="evidence-heading">
+            <h2 class="evidence-box__title" id="evidence-heading">
+              Project Links &amp; Evidence
+            </h2>
+            <ul class="evidence-box__list">
+              {verifiedLinks.map((item, idx) => (
+                <li>
+                  <a
+                    href={item.url}
+                    class="evidence-box__link"
+                    id={`evidence-link-${idx}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+
+      <nav class="case-study__pager" aria-label="Case study pagination">
+        <div>
+          {
+            prevProject && (
+              <a
+                href={withBase(`/projects/${prevProject.id}/`)}
+                class="pager-link"
+                id="pager-prev"
+              >
+                <span class="pager-link__dir">← Previous project</span>
+                <span class="pager-link__title">{prevProject.data.shortTitle}</span>
+              </a>
+            )
+          }
+        </div>
+        <div>
+          {
+            nextProject && (
+              <a
+                href={withBase(`/projects/${nextProject.id}/`)}
+                class="pager-link pager-link--next"
+                id="pager-next"
+              >
+                <span class="pager-link__dir">Next project →</span>
+                <span class="pager-link__title">{nextProject.data.shortTitle}</span>
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
