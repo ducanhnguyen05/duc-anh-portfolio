@@ -1,41 +1,33 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FeaturedProject from '../components/FeaturedProject.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { profile } from '../data/profile';
+import { skillGroups } from '../data/skills';
 import { resolvePublicCvUrl, withBase } from '../utils/paths';
 
-const allProjects = (await getCollection('projects')).sort(
+// One consistent grid in the approved display order (`order` in each project's frontmatter).
+const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
 );
-
-const selectedProjects = allProjects.filter((p) => p.data.category === 'selected');
-const featuredProject = selectedProjects.find((p) => p.data.featured) ?? selectedProjects[0];
-const gridProjects = selectedProjects.filter((p) => p.id !== featuredProject?.id);
-const additionalProjects = allProjects.filter((p) => p.data.category === 'additional');
 
 const publicCvUrl = resolvePublicCvUrl(profile.cv.publicFile, profile.cv.enabled);
 ---
 
 <BaseLayout title={profile.siteTitle} description={profile.siteDescription}>
-  <!-- Compact Introduction / Hero -->
-  <section class="hero" aria-labelledby="hero-heading">
+  <!-- About -->
+  <section class="hero" id="about" aria-labelledby="about-heading">
     <div class="container">
-      <div class="hero__eyebrow">
-        <span class="hero__name">{profile.name}</span>
-        <span class="hero__sep" aria-hidden="true">·</span>
-        <span>{profile.role}</span>
-        <span class="hero__sep" aria-hidden="true">·</span>
-        <span class="hero__mono-tag">{profile.focusLine}</span>
+      <p class="hero__mono-tag hero__role">{profile.role}</p>
+      <h1 class="hero__title" id="about-heading">{profile.name}</h1>
+
+      <div class="about__text">
+        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
       </div>
 
-      <h1 class="hero__title" id="hero-heading">
-        {profile.heroHeadline}
-      </h1>
-
-      <p class="hero__lead">
-        {profile.heroSupportingSentence}
+      <p class="availability">
+        <span class="availability__dot" aria-hidden="true"></span>
+        <span>{profile.availability}</span>
       </p>
 
       <div class="hero__actions">
@@ -83,155 +75,79 @@ const publicCvUrl = resolvePublicCvUrl(profile.cv.publicFile, profile.cv.enabled
     </div>
   </section>
 
-  <!-- Selected Projects (directly after introduction) -->
-  <section class="section" id="projects" aria-labelledby="projects-heading">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-header__title" id="projects-heading">Selected Projects</h2>
-        <span class="section-header__meta">Case Studies · 01 — 04</span>
-      </div>
-
-      {featuredProject && <FeaturedProject project={featuredProject} />}
-
-      <div class="projects-grid">
-        {
-          gridProjects.map((project, idx) => (
-            <ProjectCard
-              project={project}
-              indexNumber={`0${idx + 2}`}
-            />
-          ))
-        }
-      </div>
-
-      {
-        additionalProjects.map((project) => {
-          const addHref = withBase(`/projects/${project.id}/`);
-          return (
-            <article
-              class="additional-project"
-              aria-labelledby={`additional-title-${project.id}`}
-            >
-              <div class="additional-project__content">
-                <p class="additional-project__eyebrow">
-                  Additional Project · {project.data.context}
-                </p>
-                <h3
-                  class="additional-project__title"
-                  id={`additional-title-${project.id}`}
-                >
-                  <a href={addHref} id={`additional-link-${project.id}`}>
-                    {project.data.title}
-                  </a>
-                </h3>
-                <p class="additional-project__summary">{project.data.summary}</p>
-              </div>
-
-              <a
-                href={addHref}
-                class="project-cta"
-                id={`additional-cta-${project.id}`}
-              >
-                <span>View summary</span>
-                <span class="btn__arrow" aria-hidden="true">→</span>
-              </a>
-            </article>
-          );
-        })
-      }
-    </div>
-  </section>
-
-  <!-- Experience & Education -->
+  <!-- Experience -->
   <section class="section" id="experience" aria-labelledby="experience-heading">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-header__title" id="experience-heading">
-          Experience &amp; Education
-        </h2>
-        <span class="section-header__meta">SAMK · RoboAI Academy</span>
+        <h2 class="section-header__title" id="experience-heading">Experience</h2>
       </div>
 
-      <div class="resume-grid">
-        <div class="resume-block">
-          <h3 class="resume-block__heading">Experience</h3>
-          <ul class="entry-list">
-            {
-              profile.experience.map((item, idx) => (
-                <li class="entry-item">
-                  <p class="entry-item__role">{item.role}</p>
-                  <p class="entry-item__org">
-                    {item.organization}
-                    {item.period ? ` · ${item.period}` : ''}
-                  </p>
-                  <p class="entry-item__summary">{item.summary}</p>
-                  {item.relatedProjectSlug && (
-                    <a
-                      href={withBase(`/projects/${item.relatedProjectSlug}/`)}
-                      class="entry-item__link"
-                      id={`exp-project-link-${idx}`}
-                    >
-                      Case study: {item.relatedProjectTitle ?? item.relatedProjectSlug} →
-                    </a>
-                  )}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+      <ul class="experience-list">
+        {
+          profile.experience.map((item, idx) => (
+            <li class="experience-item">
+              <div class="experience-item__meta">
+                <h3 class="experience-item__role">{item.role}</h3>
+                <p class="experience-item__org">
+                  {item.organization}
+                  {item.location ? ` · ${item.location}` : ''}
+                </p>
+                {item.period && <p class="experience-item__period">{item.period}</p>}
+              </div>
 
-        <div class="resume-block">
-          <h3 class="resume-block__heading">Education</h3>
-          <ul class="entry-list">
-            {
-              profile.education.map((edu) => (
-                <li class="entry-item">
-                  <p class="entry-item__role">{edu.program}</p>
-                  <p class="entry-item__org">
-                    {edu.institution}
-                    {edu.period ? ` · ${edu.period}` : ''}
-                  </p>
-                  <p class="entry-item__summary">{edu.summary}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+              <div class="experience-item__body">
+                <ul class="experience-item__bullets">
+                  {item.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+                {item.relatedProjectSlug && (
+                  <a
+                    href={withBase(`/projects/${item.relatedProjectSlug}/`)}
+                    class="entry-item__link"
+                    id={`exp-project-link-${idx}`}
+                  >
+                    Related project: {item.relatedProjectTitle ?? item.relatedProjectSlug} →
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects: compact text-only card grid -->
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-header__title" id="projects-heading">Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
   </section>
 
-  <!-- Technical Skills Connected to Projects -->
+  <!-- Skills -->
   <section class="section" id="skills" aria-labelledby="skills-heading">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-header__title" id="skills-heading">
-          Technical Capabilities
-        </h2>
-        <span class="section-header__meta">Mapped to Applied Work</span>
+        <h2 class="section-header__title" id="skills-heading">Skills</h2>
       </div>
 
-      <div class="skills-table">
+      <div class="skills">
         {
-          profile.appliedSkills.map((group) => (
-            <div class="skills-row">
-              <div class="skills-row__domain">{group.domain}</div>
-
-              <ul class="skills-row__techs" aria-label={`${group.domain} technologies`}>
-                {group.technologies.map((tech) => (
-                  <li class="tech-list__item">{tech}</li>
+          skillGroups.map((group) => (
+            <div class="skills__group">
+              <h3 class="skills__category">{group.category}</h3>
+              <ul class="skills__tags" aria-label={group.category}>
+                {group.skills.map((skill) => (
+                  <li class="skills__tag">{skill}</li>
                 ))}
               </ul>
-
-              <div class="skills-row__projects">
-                <span class="skills-row__projects-label">Applied in</span>
-                {group.appliedIn.map((proj, idx) => (
-                  <>
-                    <a href={withBase(`/projects/${proj.slug}/`)}>{proj.title}</a>
-                    {idx < group.appliedIn.length - 1 ? ', ' : ''}
-                  </>
-                ))}
-              </div>
             </div>
           ))
         }

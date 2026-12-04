@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 featured: false
 category: selected
 title: "Geant4 XRF Simulation & Foundation Model Dataset"

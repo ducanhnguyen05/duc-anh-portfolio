@@ -7,8 +7,9 @@ export interface SocialLink {
 export interface ExperienceItem {
   role: string;
   organization: string;
+  location?: string;
   period?: string;
-  summary: string;
+  bullets: string[];
   relatedProjectSlug?: string;
   relatedProjectTitle?: string;
 }
@@ -20,21 +21,14 @@ export interface EducationItem {
   summary: string;
 }
 
-export interface AppliedSkillGroup {
-  domain: string;
-  technologies: string[];
-  appliedIn: Array<{
-    title: string;
-    slug: string;
-  }>;
-}
-
 export interface ProfileData {
   name: string;
+  /** Professional direction shown under the name (not a prior employment title). */
   role: string;
-  focusLine: string;
-  heroHeadline: string;
-  heroSupportingSentence: string;
+  /** About section introduction: one string per paragraph. */
+  about: string[];
+  /** Availability line displayed separately below the introduction. */
+  availability: string;
   primaryCtaLabel: string;
   siteTitle: string;
   siteDescription: string;
@@ -54,22 +48,24 @@ export interface ProfileData {
     downloadLabel: string;
   };
   experience: ExperienceItem[];
+  /** Not rendered on the website: education belongs in the CV. Kept for reference only. */
   education: EducationItem[];
-  appliedSkills: AppliedSkillGroup[];
   contactNote: string;
 }
 
 export const profile: ProfileData = {
   name: 'Duc Anh Nguyen',
-  role: 'Data Engineering student at SAMK',
-  focusLine: 'AI/ML & Software Engineering',
-  heroHeadline: 'I build software for data, ML, and real-world automation.',
-  heroSupportingSentence:
-    'My work spans C++ physics simulations, containerized backend services, and industrial pipelines that integrate machine learning models into live operational systems.',
+  role: 'AI & Software Engineer',
+  about: [
+    "I'm a final-year Data Engineering and Artificial Intelligence student at Satakunta University of Applied Sciences (SAMK), based in Finland. I'm curious about how things work, particularly the logic and algorithms behind intelligent systems.",
+    "Through my work at SAMK and RoboAI Academy, I've built software for automated university grading, developed RFID-based laboratory management systems, explored computer vision and AI for construction, and worked with scientific simulations for machine learning datasets.",
+    "My interest in engineering started with mathematics. What I enjoy about solving a problem isn't just finding the answer, but discovering the different ways of getting there. That curiosity shapes how I learn, experiment, and build software.",
+  ],
+  availability: 'Open to opportunities in AI and Software Engineering',
   primaryCtaLabel: 'View projects',
-  siteTitle: 'Duc Anh Nguyen — AI/ML & Software Engineering Portfolio',
+  siteTitle: 'Duc Anh Nguyen — AI & Software Engineer',
   siteDescription:
-    'Portfolio of Duc Anh Nguyen, Data Engineering student at SAMK building software for data pipelines, machine learning integration, scientific simulation, and backend systems.',
+    'Portfolio of Duc Anh Nguyen, a final-year Data Engineering and Artificial Intelligence student at SAMK building software for automated grading, RFID laboratory management, AI for construction and scientific simulation.',
   links: {
     github: {
       label: 'GitHub',
@@ -89,20 +85,17 @@ export const profile: ProfileData = {
   },
   experience: [
     {
-      role: 'Lab Software Engineering — RFID Lab Management Platform',
-      organization: 'RoboAI Academy',
-      summary:
-        'Designed, built, and deployed a full-stack RFID lab inventory platform on Linux with systemd, supporting 100+ tracked items and day-to-day workflows across three lab engineers.',
-      relatedProjectSlug: 'rfid-lab-management',
-      relatedProjectTitle: 'RFID Lab Management Platform',
-    },
-    {
       role: 'Teaching Assistant',
       organization: 'Satakunta University of Applied Sciences (SAMK)',
-      summary:
-        'Built and operated a containerized NoSQL assignment grading service using FastAPI, MongoDB, and Redis to run isolated, reproducible evaluations for 40+ students.',
+      location: 'Pori, Finland',
+      period: 'May 2025 – September 2025',
+      bullets: [
+        'Developed an automated NoSQL grading system integrated with Moodle CodeRunner.',
+        'Implemented API authentication, request locking, and database reset mechanisms to support consistent execution across student submissions.',
+        'Collaborated with the course instructor to translate teaching requirements into a working solution deployed on university infrastructure.',
+      ],
       relatedProjectSlug: 'nosql-grading-system',
-      relatedProjectTitle: 'NoSQL Assignment Grading System',
+      relatedProjectTitle: 'NoSQL Integration with Moodle CodeRunner',
     },
   ],
   education: [
@@ -111,78 +104,6 @@ export const profile: ProfileData = {
       institution: 'Satakunta University of Applied Sciences (SAMK)',
       summary:
         'Focused on data engineering, machine learning workflows, backend software architecture, and applied industrial computing.',
-    },
-  ],
-  appliedSkills: [
-    {
-      domain: 'AI/ML & Scientific Simulation',
-      technologies: [
-        'C++',
-        'Geant4',
-        'HPC Simulation',
-        'Dockerized ML Serving (HTTP / JSON)',
-        'Workflow Prototyping',
-      ],
-      appliedIn: [
-        {
-          title: 'Smart Production Challenge',
-          slug: 'smart-production-challenge',
-        },
-        {
-          title: 'Geant4 XRF Simulation & Dataset',
-          slug: 'geant4-xrf-simulation',
-        },
-        {
-          title: 'AI-Driven BIM Management',
-          slug: 'ai-driven-bim-management',
-        },
-      ],
-    },
-    {
-      domain: 'Backend & Data Engineering',
-      technologies: ['Python', 'FastAPI', 'Django', 'MongoDB', 'MariaDB', 'Redis'],
-      appliedIn: [
-        {
-          title: 'NoSQL Assignment Grading System',
-          slug: 'nosql-grading-system',
-        },
-        {
-          title: 'RFID Lab Management Platform',
-          slug: 'rfid-lab-management',
-        },
-      ],
-    },
-    {
-      domain: 'Industrial IoT & Hardware Workflows',
-      technologies: ['Beckhoff PLC', 'MQTT', 'Node-RED', 'RFID EPC Capture'],
-      appliedIn: [
-        {
-          title: 'Smart Production Challenge',
-          slug: 'smart-production-challenge',
-        },
-        {
-          title: 'RFID Lab Management Platform',
-          slug: 'rfid-lab-management',
-        },
-      ],
-    },
-    {
-      domain: 'Frontend, Linux & Deployment',
-      technologies: ['TypeScript', 'React', 'Docker', 'Linux', 'systemd'],
-      appliedIn: [
-        {
-          title: 'RFID Lab Management Platform',
-          slug: 'rfid-lab-management',
-        },
-        {
-          title: 'NoSQL Assignment Grading System',
-          slug: 'nosql-grading-system',
-        },
-        {
-          title: 'Smart Production Challenge',
-          slug: 'smart-production-challenge',
-        },
-      ],
     },
   ],
   contactNote:

@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 6
 featured: true
 category: selected
 title: "Smart Production Challenge — Industrial ML & Monitoring"

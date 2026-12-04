@@ -1,43 +1,109 @@
 ---
-order: 3
+order: 2
 featured: false
 category: selected
 title: "RFID Lab Management Platform"
-shortTitle: "RFID Lab Management"
-seoDescription: "Case study on a full-stack RFID laboratory inventory platform built for RoboAI Academy with Django, MariaDB, React, TypeScript, Linux, and systemd."
+shortTitle: "RFID Lab Management Platform"
+seoDescription: "Case study: an RFID-based laboratory asset management platform for RoboAI Academy, combining a live tag-tracking demonstrator with a modernized label printing and registration application."
 context: "RoboAI Academy"
-collaboration: "Lab platform engineering"
-outcomeHighlight: "100+ tracked lab items across three lab engineers"
-summary: "Full-stack laboratory asset management platform built for RoboAI Academy with Django, MariaDB, React, TypeScript, Linux, and systemd—streamlining RFID EPC capture, a print–scan–save tagging workflow, and auditable item activity history."
-stack:
+status: "Delivered"
+summary: "Developed an RFID-based asset management platform for RoboAI Academy, combining live tag tracking, inventory management, and a session-based label registration system. Delivered a functional tracking demonstrator and a printing application used to label 100+ laboratory items."
+tags:
+  - "Python"
   - "Django"
   - "MariaDB"
   - "React"
   - "TypeScript"
+  - "RFID"
+stack:
+  - "Python"
+  - "Django"
+  - "REST APIs"
+  - "MariaDB"
+  - "React"
+  - "TypeScript"
   - "Linux"
+  - "Gunicorn"
   - "systemd"
-diagramId: "rfid-platform"
-evidenceLinks: []
+  - "RFID"
+showSummaryInHeader: false
+facts:
+  - label: "Timeline"
+    value: "October 2025 – March 2026 · RoboAI Academy"
+  - label: "Role"
+    value: "Backend Developer"
+  - label: "Team"
+    value: "Two-person team"
+  - label: "Customer"
+    value: "RoboAI Laboratory"
+  - label: "Collaborator"
+    value: "Le Viet Lan Chi"
+phases:
+  - name: "RFID-2 — Tracking System"
+    period: "October–December 2025"
+    status: "Functional prototype"
+  - name: "RFID-1 — Printer Modernization"
+    period: "January–March 2026"
+    status: "Shipped"
+# Repository links are hidden (verified: false) until the repositories are checked for
+# ownership and credentials and publication is approved.
+evidenceLinks:
+  - label: "GitHub — RFID-1 (label printing & registration)"
+    url: "https://github.com/ducanhnguyen05/RFID-1"
+    verified: false
+  - label: "GitHub — RFID-2 (tracking system)"
+    url: "https://github.com/ducanhnguyen05/RFID-2"
+    verified: false
 ---
 
-## Problem
+## Overview
 
-Shared robotics and engineering laboratories accumulate tools, sensors, and development hardware that move frequently between benches and projects. Manual spreadsheet logs drift out of date quickly when registering new tags or checking equipment in and out requires multi-step manual entry, leaving engineers without reliable visibility into who last handled an item or its current status.
+An RFID-based laboratory asset management solution developed across two projects: a live tracking demonstrator and the modernization of an existing RFID label printing and item registration application.
 
-## Contribution & Scope
+<div data-embed="project-phases"></div>
 
-Built for **RoboAI Academy**, this platform brought tag enrollment, item lookup, and state tracking into a unified web application backed by relational storage and persistent Linux service management. Coverage spanned the **React** and **TypeScript** operator interface, the **Django** REST backend and **MariaDB** schema, and host-level deployment on **Linux** supervised by **systemd**.
+## Problem & context
 
-## System & Technical Approach
+The RoboAI laboratory lacked a structured inventory management system. Equipment and components were stored in labeled boxes, but their contents, ownership and movement were not consistently documented. The goal was to connect physical laboratory assets with digital records using RFID technology, improving inventory visibility and simplifying item registration.
 
-The platform centers on practical laboratory ergonomics so engineers can tag and track hardware without friction:
+## My responsibilities
 
-- **EPC capture:** Each physical asset is associated with an RFID Electronic Product Code (**EPC**). Rather than typing long hexadecimal identifiers by hand, the interface captures scanned tag identifiers directly into structured form fields, eliminating transcription mistakes.
-- **Print–scan–save workflow:** Enrolling equipment follows a streamlined **print–scan–save** sequence—generating/printing the physical RFID label, scanning the tag to bind its unique EPC to the item metadata in the **React + TypeScript** UI, and persisting the record through **Django** into **MariaDB** in a single continuous flow.
-- **Activity history:** Every registration, status change, and check-in/check-out action appends an auditable event to the item's **activity history**, giving lab staff a chronological trail of custody and usage over time.
-- **Linux & systemd operations:** Application processes run on **Linux** under **systemd** unit supervision for automatic startup on boot, structured logging, and predictable restarts in an on-premises lab environment.
+Working in a two-person team, I contributed to system architecture, database design and feature planning. My primary responsibilities included backend development, REST API implementation, MariaDB database creation, RFID data processing, frontend integration and deployment. My teammate focused on frontend development, while we jointly refined the user experience based on feedback from laboratory staff.
 
-## What Was Demonstrated & Measured
+## Solution & implementation
 
-- **Active laboratory inventory:** Tracked **100+ items** in **MariaDB** through the EPC print–scan–save workflow.
-- **Multi-engineer adoption:** Used in day-to-day laboratory operations across **three lab engineers** at RoboAI Academy with persistent activity history per item.
+### RFID-2 — Live asset tracking
+
+Developed a Django backend that receives RFID detections from an Impinj Speedway R420 reader through HTTP POST requests. The system processes EPC identifiers, signal strength, antenna information and timestamps, storing detection events in MariaDB. The backend APIs support a React and TypeScript dashboard with live tag activity, item search, movement history and reader monitoring.
+
+<div data-embed="rfid-tracking-architecture"></div>
+
+<div data-embed="rfid-tracking-screenshots"></div>
+
+### RFID-1 — Label printing and registration
+
+Modernized the existing RFID printing application with a controlled, session-based registration workflow. Our team introduced a component-based React interface with bilingual support, improved label printing and clearer workflow states.
+
+<div data-embed="rfid-printer-comparison"></div>
+
+<div data-embed="rfid-registration-workflow"></div>
+
+<div data-embed="rfid-printing-demo"></div>
+
+## Engineering challenges
+
+- **Synchronizing physical events with software state:** Implemented a session-based backend that reserves a barcode, waits for printing confirmation and captures a new EPC before permitting the final database save. This reduces the risk of associating an item with an outdated or incorrect RFID reading.
+- **Deployment and service reliability:** Configured Gunicorn and systemd services for automatic startup and restart on an Ubuntu VM. Resolved static-file serving and Node.js environment issues encountered when transitioning from manual development startup to managed services.
+
+## Results & impact
+
+- **100+ items labeled**
+- **Four RFID antennas** connected to one reader
+- **Printing application shipped** and used by lab staff
+- **Tracking system demonstrated** with live detection and movement history
+
+The tracking system was demonstrated using physical RFID-tagged items in the laboratory. The modernized printing application was delivered for operational use, accompanied by English and Finnish user guides to support independent operation by laboratory staff.
+
+## Future improvements
+
+Beyond the original project scope, I see potential to extend the platform with natural-language inventory search through database tool calling and RAG-based retrieval of equipment documentation, helping laboratory users find both assets and relevant instructions more easily.
